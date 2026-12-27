@@ -21,7 +21,7 @@ if enable_digilines then
 		end
 	end)
 
-	function ilights.digiline_on_use(itemstack, user, pointed_thing)
+	function ilights.digiline_on_use(_, user)
 		if user and user:get_player_control().sneak then
 			local name = user:get_player_name()
 			local form = "formspec_version[4]"

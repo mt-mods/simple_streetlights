@@ -222,7 +222,7 @@ local function deduct_materials_non_schematic(model_def, inv, player_name, contr
 		inv:remove_item("main", model_def.poletop)
 	end
 
-	if model_def.overhang ~= pole and not model_def.main_extends_base then
+	if model_def.overhang ~= model_def.pole and not model_def.main_extends_base then
 		inv:remove_item("main", model_def.overhang)
 	end
 
@@ -249,7 +249,7 @@ local function deduct_materials_non_schematic(model_def, inv, player_name, contr
 	end
 end
 
-local function build_streetlight(target_pos, target_node, target_dir, fdir, model_def, controls)
+local function build_streetlight(target_pos, player_name, target_dir, fdir, model_def, controls)
 	if controls.sneak then
 		core.set_node(target_pos, { name = streetlights.concrete })
 	end
@@ -397,7 +397,7 @@ function streetlights.check_and_place(itemstack, placer, pointed_thing, model_de
 			{ place_center_x = true, place_center_z = true }
 		)
 	else
-		build_streetlight(target_pos, target_node, target_dir, fdir, model_def, controls)
+		build_streetlight(target_pos, player_name, target_dir, fdir, model_def, controls)
 	end
 end
 
